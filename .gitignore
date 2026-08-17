@@ -1,0 +1,15 @@
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# macOS
+.DS_Store
+
+# Secrets / local config
+app.yaml
+assignment6.postman_environment.json
+
+# Claude Code local settings
+.claude/settings.local.json

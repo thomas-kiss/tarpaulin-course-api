@@ -1,0 +1,7 @@
+runtime: python314
+
+env_variables:
+  DOMAIN: "your-tenant.us.auth0.com"
+  CLIENT_ID: "your-auth0-client-id"
+  CLIENT_SECRET: "your-auth0-client-secret"
+  GCS_BUCKET: "your-gcs-bucket-name"
