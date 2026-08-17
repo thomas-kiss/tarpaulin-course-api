@@ -150,6 +150,19 @@ def format_course(course):
     }
 
 
+# API root / landing info
+@app.route('/', methods=['GET'])
+def index():
+    return jsonify({
+        "name": "Tarpaulin Course Management API",
+        "repo": "https://github.com/thomas-kiss/tarpaulin-course-api",
+        "endpoints": {
+            "login": "POST /users/login",
+            "courses": "GET /courses",
+        },
+    }), 200
+
+
 # User Login
 @app.route('/users/login', methods=['POST'])
 def user_login():

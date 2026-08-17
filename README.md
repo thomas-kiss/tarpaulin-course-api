@@ -4,6 +4,40 @@ A REST API for a simplified course management system ("Tarpaulin"), built with F
 
 **Live API:** https://cs493-assignment6-kisst2.wl.r.appspot.com
 
+## Try It Live
+
+No auth needed for these — the API is live and serving real data from Datastore:
+
+```bash
+curl https://cs493-assignment6-kisst2.wl.r.appspot.com/
+curl https://cs493-assignment6-kisst2.wl.r.appspot.com/courses
+```
+
+Protected endpoints correctly reject unauthenticated requests:
+
+```bash
+curl -i https://cs493-assignment6-kisst2.wl.r.appspot.com/users
+# HTTP/1.1 401 Unauthorized
+```
+
+## What This Demonstrates
+
+- Designing and implementing a multi-resource REST API from scratch (routing, status codes, pagination, error semantics)
+- Stateless auth with third-party identity (Auth0): verifying RS256 JWTs against a JWKS endpoint, no session state
+- Role-based access control enforced per-endpoint, including ownership checks (e.g. an instructor can only manage their own course's roster)
+- Working with managed cloud services: Datastore (NoSQL) for structured data, Cloud Storage for binary file uploads
+- Deploying and operating a real service on Google App Engine, including cost controls (scaling caps, billing alerts) for a public-facing demo
+
+## Architecture
+
+```mermaid
+flowchart LR
+    Client -->|HTTPS| API[Flask API<br/>Google App Engine]
+    API -->|verify JWT via JWKS| Auth0[(Auth0)]
+    API -->|entities| Datastore[(Cloud Datastore)]
+    API -->|avatar files| GCS[(Cloud Storage)]
+```
+
 ## Features
 
 - JWT authentication via Auth0 (RS256, verified against the tenant's JWKS)
